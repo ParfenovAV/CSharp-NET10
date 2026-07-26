@@ -29,6 +29,12 @@
                     <li><span>Зелья</span> <strong id="stat-potions">—</strong></li>
                     <li><span>Песок</span> <strong id="stat-sand">—</strong></li>
                     <li><span>Цветы</span> <strong id="stat-flowers">—</strong></li>
+                    <li>
+                        <span>
+                            <a asp-controller="Maze" asp-action="CellInfo" asp-route-type="VodkaBar">Алкоголь</a>
+                        </span>
+                        <strong id="stat-coins">—</strong>
+                    </li>
                 </ul>
                 <p class="hud__seed">Сид: <span id="stat-seed">—</span></p>
             </div>
@@ -75,7 +81,24 @@
         <ul class="cell-codex__grid">
             @foreach (var cell in Model)
             {
+                var actionName = cell.TypeKey == "Crater" ? "Crater" : "CellInfo";
                 <li>
+                    <a class="cell-codex__card"
+                       asp-controller="Maze"
+                       asp-action="@(cell.Link ?? "CellInfo")"
+                       asp-route-type="@(cell.Link is null ? cell.TypeKey : null)">
+                        <span class="cell-codex__glyph" aria-hidden="true">
+                            <svg viewBox="0 0 32 32">
+                                <use href="#icon-@cell.TypeKey"></use>
+                            </svg>
+                        </span>
+                        <span class="cell-codex__meta">
+                            <span class="cell-codex__category">@cell.Category</span>
+                            <span class="cell-codex__name">@cell.TitleRu</span>
+                            <span class="cell-codex__teaser">@cell.Teaser</span>
+                        </span>
+                        <span class="cell-codex__cta">Подробнее →</span>
+                    </a>
                     @* у клетки Diamond своя отдельная страница*@
                     @if (cell.TypeKey == "Diamond")
                     {
