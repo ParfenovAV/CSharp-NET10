@@ -142,11 +142,26 @@ public class MazeController : Controller
     }
 
 
+    // метод ходит за API и превращает ответ в нужный объект.
+    // при любой ошибке возвращает null, чтобы страница не падала
     private async Task<T> GetDataFromApiAsync<T>(string url)
     {
-        var response = await _http.GetAsync(url);
-        response.EnsureSuccessStatusCode();
-        return await response.Content.ReadFromJsonAsync<T>();
+        try
+        {
+            var response = await _http.GetAsync(url);
+
+            if (!response.IsSuccessStatusCode)
+            {
+                return default; // сайт ответил с ошибкой — просто ничего не возвращаем
+            }
+
+            return await response.Content.ReadFromJsonAsync<T>();
+        }
+        catch
+        {
+            // если сайт недоступен не роняем страницу
+            return default;
+        }
     }
 
     public async Task<IActionResult> Ice() // асинхронный метод, который будет вызываться при переходе на страницу Ice
