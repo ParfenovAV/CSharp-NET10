@@ -13,7 +13,7 @@ public class Diamond : BaseCell
     private const int SmallBonusMax = 6;
     private const int MinimalBonus = 1;
 
-    // если у игрока нет ни одного зелья здоровья, то своего сдоровья ему не хватит добыть алмаз
+    // если у игрока нет ни одного зелья здоровья, то своего здоровья ему не хватит добыть алмаз
     private const int MinimalHealthPotionToHandleDiamond = 1;
 
     public Diamond(Random randomInput)
