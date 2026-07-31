@@ -40,6 +40,8 @@ namespace WebAppSmile.Services
             var guid = Guid.NewGuid();
             var fileName = $"{guid}.jpg";
 
+            Directory.CreateDirectory(Path.Combine(pathToWwwRoot, imageFolderPath));
+
             var path = Path.Combine(pathToWwwRoot, imageFolderPath, fileName);
             using var fileStream = new FileStream(path, FileMode.CreateNew);
             streamFromClient.CopyTo(fileStream);

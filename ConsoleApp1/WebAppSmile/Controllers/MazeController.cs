@@ -39,9 +39,6 @@ public class MazeController : Controller
         return View(diglettDto);
     }
 
-{
-    return View();
-}
     // создаем новую страницу для Diamond
     public async Task<IActionResult> Diamond()
     {
@@ -265,27 +262,6 @@ public class MazeController : Controller
                 return true;
             default:
                 return false;
-        }
-    }
-    // метод ходит за API и превращает ответ в нужный объект.
-       private async Task<T> GetDataFromApiAsync<T>(string url)
-    {
-        try
-        {
-            var http = new HttpClient();
-            var response = await http.GetAsync(url);
-
-            if (!response.IsSuccessStatusCode)
-            {
-                return default; // сайт ответил с ошибкой — просто ничего не возвращаем
-            }
-
-            return await response.Content.ReadFromJsonAsync<T>();
-        }
-        catch
-        {
-            // если сайт недоступен не роняем страницу
-            return default;
         }
     }
 }
