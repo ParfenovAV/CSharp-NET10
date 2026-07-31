@@ -11,7 +11,7 @@ public static class CellCodex
         new() { TypeKey = "Dirt", TitleRu = "Грязь", Category = "Местность", Teaser = "Трясина под ногами — следы остаются дольше обычного.", Link = "Dirt" },
         new() { TypeKey = "Ice", TitleRu = "Лёд", Category = "Местность", Teaser = "Скользкая плита: шаг может унести вас дальше.", Link = "Ice" },
         new() { TypeKey = "Coin", TitleRu = "Монета", Category = "Добыча", Teaser = "Золото подземелья. Подберите — и счётчик монет вырастет." },
-        new() { TypeKey = "Diamond", TitleRu = "Алмаз", Category = "Добыча", Teaser = "Редкий камень. При удаче принесёт солидный куш." },
+        new() { TypeKey = "Diamond", TitleRu = "Алмаз", Category = "Добыча", Teaser = "Редкий камень. При удаче принесёт солидный куш.", Link = "Diamond" },
         new() { TypeKey = "Flower", TitleRu = "Цветок", Category = "Добыча", Teaser = "🌺 Магический цветок лабиринта. Собирайте — пригодится в инвентаре." },
         new() { TypeKey = "PileOfSand", TitleRu = "Куча песка", Category = "Добыча", Teaser = "Горсть песка. Можно унести с собой.", Link = "PileOfSand" },
         new() { TypeKey = "HealthPotion", TitleRu = "Зелье здоровья", Category = "Добыча", Teaser = "Флакон с красной жидкостью — запас для трудного часа." },
